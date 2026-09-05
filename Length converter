@@ -1,1 +1,35 @@
+class LengthConverter:
+    def __init__(self, unit1 = (), unit2 = (), value = ()):
+        """Converts from one unit to another"""
+        self._unit1 = unit1
+        self._unit2 = unit2
+        self._value = value
+    @property
+    def unit1_to_unit2(self):
+        """Converts from unit1 to unit2"""
+        return self._unit1/self._value
+    @property
+    def unit2_to_unit1(self):
+        """Converts from uint2 to unit1"""
+        return self._unit2 * self._value
+
+class MillimetreInches(LengthConverter):
+    def millimetres_inches(self, millimetres, inches):
+        """Converts from millimetres to inches and vice versa"""
+        self._unit1 = millimetres
+        self._unit2 = inches
+    @property
+    def millimetres_to_inches(self):
+        return self._unit1 / self._value
+    @property
+    def inches_to_millimetres(self):
+        return self._unit2 * self._value
+
+millimetres_inches = LengthConverter(unit1: 5, unit2: [], value: 25.4)
+print(f'Inches: {millimetres_inches.unit1}inches')
+inches_millimetres = LengthConverter(unit1: [], unit2: 1, value: 25.4)
+print(f'Millimetres: {inches_millimetres.unit2}mm')
+
+# This blueprint can be extended to include conversion for 
+# other units of length including cm, dcm, m, km, and mile.
 
