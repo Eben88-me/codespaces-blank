@@ -1,0 +1,12 @@
+import numpy as np
+price = np.array([[4,2],
+                  [8,5]])
+apples = price[0,0]
+oranges = price[0,1]
+pears = price[1,0]
+berries = price[1,1]
+def calculate_new_price(price1, discount):
+    """Calculates the new price"""
+    new_price = price1 * (discount/100)
+    return new_price
+print(calculate_new_price(price, discount=()))
