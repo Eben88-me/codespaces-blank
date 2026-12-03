@@ -1,0 +1,54 @@
+class MiniCalculator:
+    def__init__(self, number1, number2, operators):
+        self._number1 = number1
+        self._number2 = number2
+        self._operators = operators
+
+    @property
+    def get_number1(self):
+        self._number1 = float(number1)
+        return self._number1
+    
+    @property
+    def get_number2(self):
+        self._number2 = float(number2) 
+        return self._number2
+
+    @property
+    def get_operators(self):
+        operators = (+, -, /, *, **)
+        return operators
+    
+    @property
+    def basic_arithmetic(self):
+        self._number1 = float(input('Enter number: '))
+        self._number2 = float(input('Enter another number: '))
+        self._operators = input('Enter operator: ')
+
+        first_number = self.get_number1
+        second_number = self.get_number1
+        signs = self.get_operators
+        
+        if operators == '+':
+            result = first_number + second_number
+            print(result)
+        if operators == '-':
+            result = first_number - second_number
+            print(result)
+        if operators == '/':
+            if first_number or second_number == 0:
+                raise ValueError('You cannot divide zero or divide by zero')
+            result = first_number / second_number
+            print(result)
+        if operators == '*':
+            result = first_number * second_number
+            print(result)
+        if operators == '**':
+            result = first_number ** second_number
+
+        else:
+            raise ValueError('Your operation is incorrect.')
+
+if __name__ = '__main__':
+    mini = MiniCalculator()
+    mini.basic_arithmetic()
