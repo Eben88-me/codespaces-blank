@@ -1,1 +1,102 @@
+import numpy as np
+import pandas as pd
+
+#1️⃣ First, outlay student scores in a numpy array, then separate each layer score
+# and assign each layer to a student.
+
+student_score = np.array([[[8,  12, 43], [14, 15, 55], [10, 11, 57]],
+                          [[10, 18, 45], [13, 14, 56], [11,  9, 46]],
+                          [[15, 16, 57], [15, 16, 57], [11, 15, 50]]])
+
+obedience = student_score[0]
+miracle = student_score[1]
+joy = student_score[2]
+
+dashes = '-'*50
+double = '='*50
+
+class AutomatedPerformanceAnalyzer:
+    def __init__(self, student_name = list, scores = np.array, results = pd.DataFrame):
+        self._student_name = student_name
+        self._scores = scores
+        self._results = results
+
+    def get_student_name(self):
+        self._student_name = list(self._student_name)
+        return self._student_name
+
+    @property
+    def get_scores(self):
+        self._scores = np.array(student_score)
+        return self._scores
+
+    def get_result_sheet(self, result_sheet = pd.DataFrame):
+        self._student_name = self.get_student_name
+        self._scores = self.get_scores
+        self._results = result_sheet(pd.DataFrame)
+        dataset = pd.DataFrame(self._student_name, columns=['1st CA', '2nd CA', 'Exam'],
+                                           index = ['Maths','English','Economics'])
+        row_sum = np.sum(obedience, axis=1)
+        dataset['Total'] = row_sum
+        average = round(np.sum(dataset['Total']/3))
+        return dataset, average
+
+
+def student1():
+    student_name = 'Obedience Isaac'
+    obedience_ = np.array(student_score[0])
+    dataset = pd.DataFrame(obedience_, columns = ['1st CA','2nd CA','Exam'],
+                            index = ['Maths','English','Economics'])
+    row_sum = np.sum(obedience_, axis=1)
+    dataset['Total'] = row_sum
+    average = round(np.sum(dataset['Total']/3))
+    print(dashes)
+    print(student_name)
+    print(double)
+    print(dataset)
+    print(f'{student_name}, your average is : {average}%')
+    print(dashes)
+
+def student2():
+    student_name = 'Miracle Isaac'
+    miracle_ = np.array(student_score[1])
+    dataset = pd.DataFrame(miracle_, columns = ['1st CA','2nd CA','Exam'],
+                           index = ['Maths','English','Economics'])
+    row_sum = np.sum(miracle_, axis=1)
+    dataset['Total'] = row_sum
+    average = round(np.sum(dataset['Total']/3))
+    print(dashes)
+    print(student_name)
+    print(double)
+    print(dataset)
+    print(f'{student_name}, your average is : {average}%')
+    print(dashes)
+
+def student3():
+    student_name = 'Joy Kelechi'
+    joy_ = np.array(student_score[2])
+    dataset = pd.DataFrame(joy_, columns = ['1st CA','2nd CA','Exam'],
+                           index = ['Maths','English','Economics'])
+    row_sum = np.sum(joy_, axis=1)
+    dataset['Total'] = row_sum
+    average = round(np.sum(dataset['Total']/3))
+    print(dashes)
+    print(student_name)
+    print(double)
+    print(dataset)
+    print(f'{student_name}, your average is : {average}%')
+    print(dashes)
+
+if __name__ == '__main__':
+
+    obedience = AutomatedPerformanceAnalyzer()
+    student1()
+
+    miracle = AutomatedPerformanceAnalyzer()
+    student2()
+
+    joy = AutomatedPerformanceAnalyzer()
+    student3()
+
+
 
